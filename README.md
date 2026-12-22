@@ -2,14 +2,16 @@
 
 Ayurved AI is a full-stack healthcare application built using the MERN (MongoDB, Express, React, Node.js) stack. It combines ancient Ayurvedic wisdom with modern AI technology to provide personalized health recommendations.
 
+**Live:** https://ayurveda-ai-three.vercel.app (frontend on Vercel, backend on Render)
+
 ---
 
 ## 🚀 Features
 
-- 💬 **AI-Powered Chat**: Integrated with OpenAI to provide intelligent, context-aware Ayurvedic advice.
+- 💬 **AI-Powered Chat**: Integrated with an LLM API (NVIDIA, via the OpenAI SDK) to provide intelligent, context-aware Ayurvedic advice.
 - 🩺 **Remedy Finder**: Database-driven remedy search for common symptoms.
 - 👨‍⚕️ **Practitioner Connect**: Find and connect with Ayurvedic practitioners.
-- 🧠 **Hybrid Response System**: Uses both a local knowledge base and OpenAI for comprehensive answers.
+- 🧠 **Hybrid Response System**: Uses both a local knowledge base and the LLM API for comprehensive answers.
 - 🔐 **Secure Authentication**: User signup and login functionality.
 
 ---
@@ -19,7 +21,7 @@ Ayurved AI is a full-stack healthcare application built using the MERN (MongoDB,
 - **Frontend**: React.js, Vite, Tailwind CSS
 - **Backend**: Node.js, Express.js
 - **Database**: MongoDB with Mongoose
-- **AI Integration**: OpenAI API
+- **AI Integration**: NVIDIA API via the OpenAI SDK
 
 ---
 
@@ -32,13 +34,7 @@ cd Backend
 npm install
 ```
 
-Create a `config/config.env` file (see `config/config.env` for reference) and add your OpenAI API Key:
-
-```env
-PORT=5000
-MONGODB_URI=your_mongodb_uri
-OPENAI_API_KEY=your_openai_api_key
-```
+Copy `Backend/.env.example` to `Backend/config/config.env` and fill in your own values. `config.env` is gitignored — never commit real secrets. Required names: `PORT`, `NODE_ENV`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRE`, `FRONTEND_URL`, `NVIDIA_API_KEY`, `NVIDIA_MODEL`, `EMAIL_USERNAME`, `EMAIL_PASSWORD`, `EMAIL_FROM_NAME`, `EMAIL_FROM_ADDRESS`.
 
 Start the server:
 
@@ -53,6 +49,13 @@ cd Frontend
 npm install
 npm run dev
 ```
+
+The frontend reads the backend origin from `VITE_API_URL` (see `Frontend/.env.example`); it defaults to the deployed Render backend.
+
+## Deployment
+
+- **Frontend (Vercel):** root directory `Frontend`, framework Vite, build `npm run build`, output `dist` (see `Frontend/vercel.json`). Optional env: `VITE_API_URL`.
+- **Backend (Render):** root directory `Backend`, start `npm start`, health check `GET /health`. Set the env names listed above in the host dashboard.
 
 ---
 

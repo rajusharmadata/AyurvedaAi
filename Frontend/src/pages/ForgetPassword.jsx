@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import axios from 'axios'
 import { toast } from 'react-hot-toast'
 import { Link } from 'react-router-dom'
+import { API_BASE_URL } from '../config';
 
 export default function ForgetPassword() {
   const [email, setEmail] = useState('')
@@ -13,7 +14,7 @@ export default function ForgetPassword() {
     try {
       // give the email to the backend
       // to send the reset password link
-      const response = await axios.post('http://localhost:5000/api/auth/forgot-password', {
+      const response = await axios.post(`${API_BASE_URL}/api/v1/auth/forgot-password`, {
         email
       })
       toast.success('Password reset link sent to your email!')

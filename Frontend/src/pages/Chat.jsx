@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import ReactMarkdown from 'react-markdown'; // We might need to install this, but for now I'll use simple text rendering if package missing or use a simple pre-wrap
+import { API_BASE_URL } from '../config';
 
 export default function Chat() {
   const [input, setInput] = useState("");
@@ -42,7 +43,7 @@ export default function Chat() {
     setIsTyping(true);
 
     try {
-      const response = await axios.post("http://localhost:5000/api/v1/chat", {
+      const response = await axios.post(`${API_BASE_URL}/api/v1/chat`, {
         message: input,
       });
 

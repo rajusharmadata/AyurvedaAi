@@ -4,6 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { FiMail, FiLock, FiUser, FiArrowRight } from 'react-icons/fi';
 import Navbar from '../components/navbar';
 import Footer from '../components/Footer';
+import { API_BASE_URL } from '../config';
 
 export default function Login() {
   const [formData, setFormData] = useState({
@@ -29,7 +30,7 @@ export default function Login() {
 
     try {
       const response = await axios.post(
-        'http://localhost:5000/api/v1/auth/login',
+        `${API_BASE_URL}/api/v1/auth/login`,
         formData
       );
 

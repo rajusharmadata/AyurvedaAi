@@ -84,6 +84,11 @@ app.use((req, res, next) => {
   next();
 });
 
+// Health check (no auth, no DB) for uptime monitors / deploy platforms
+app.get("/health", (req, res) => {
+  res.status(200).json({ success: true, status: "ok" });
+});
+
 // Mount routers
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/chat", chatRoutes);
@@ -124,5 +129,3 @@ process.on("unhandledRejection", (err, promise) => {
   server.close(() => process.exit(1));
 });
 
-// Connect to the database
-connectDB();

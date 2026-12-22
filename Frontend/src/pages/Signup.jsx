@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import { FiUser, FiMail, FiLock, FiCheckCircle } from 'react-icons/fi';
 import Navbar from '../components/navbar';
+import { API_BASE_URL } from '../config';
 
 
 export default function Signup() {
@@ -39,7 +40,7 @@ export default function Signup() {
 
     try {
       const response = await axios.post(
-        'http://localhost:5000/api/v1/auth/signup',
+        `${API_BASE_URL}/api/v1/auth/signup`,
         {
           username: formData.username,
           name: formData.name,

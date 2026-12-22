@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { CheckCircle, XCircle, Loader, ArrowRight } from 'lucide-react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config';
 
 const VerifyEmail = () => {
   const { token } = useParams();
@@ -12,7 +13,7 @@ const VerifyEmail = () => {
     const verifyEmail = async () => {
       try {
         // Use the standardized API endpoint
-        const response = await axios.get(`http://localhost:5000/api/v1/auth/verify-email/${token}`);
+        const response = await axios.get(`${API_BASE_URL}/api/v1/auth/verify-email/${token}`);
         setStatus('success');
         setMessage(response.data.message || 'Email verified successfully!');
       } catch (error) {

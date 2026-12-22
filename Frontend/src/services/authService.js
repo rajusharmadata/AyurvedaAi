@@ -1,6 +1,7 @@
 import axios from 'axios';
+import { API_BASE_URL } from '../config';
 
-const API_URL = 'http://localhost:5000/api/v1/auth';
+const API_URL = `${API_BASE_URL}/api/v1/auth`;
 
 // Configure axios defaults
 axios.defaults.headers.common['Content-Type'] = 'application/json';
@@ -27,7 +28,7 @@ export const login = async (credentials) => {
 // Add other auth-related functions here
 export const forgotPassword = async (email) => {
     try {
-        const response = await axios.post(`${API_URL}/forgotpassword`, { email });
+        const response = await axios.post(`${API_URL}/forgot-password`, { email });
         return response.data;
     } catch (error) {
         throw error;
@@ -36,7 +37,7 @@ export const forgotPassword = async (email) => {
 
 export const resetPassword = async (token, newPassword) => {
     try {
-        const response = await axios.put(`${API_URL}/passwordreset/${token}`, { password: newPassword });
+        const response = await axios.put(`${API_URL}/reset-password/${token}`, { password: newPassword });
         return response.data;
     } catch (error) {
         throw error;
