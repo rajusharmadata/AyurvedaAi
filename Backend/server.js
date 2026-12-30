@@ -34,10 +34,24 @@ const __dirname = path.dirname(__filename);
 // Set security HTTP headers
 app.use(helmet());
 
-// Enable CORS
+// Enable CORS for the deployed frontend and local development. FRONTEND_URL
+// may contain comma-separated origins; trailing slashes are normalized because
+// browsers send Origin without one.
+const allowedOrigins = new Set(
+  [
+    "https://ayurveda-ai-three.vercel.app",
+    "http://localhost:3000",
+    "http://localhost:5173",
+    ...(process.env.FRONTEND_URL || "").split(","),
+  ]
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+);
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:3000",
+    origin(origin, callback) {
+      callback(null, !origin || allowedOrigins.has(origin));
+    },
     credentials: true,
   })
 );
